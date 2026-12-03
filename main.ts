@@ -32,6 +32,11 @@ function main(): void {
   if (back.includes("\n")) {
     throw new Error("entry must be a single line");
   }
+  // The brief caps the message at 20 words; enforce it on the output.
+  const words = back.trim().split(/\s+/).length;
+  if (words > 20) {
+    throw new Error(`entry has ${words} words, over the 20-word cap`);
+  }
 }
 
 main();
